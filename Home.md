@@ -26,25 +26,29 @@ Welcome to the Useful_Installations_Robotics wiki!
 
 # ROS Installation 
 
-## STEP 1 : Configure your Ubuntu repositories to allow "restricted," "universe," and "multiverse" in Software sources.
+## STEP 1 : COnfiguration
+
+Configure your Ubuntu repositories to allow "restricted," "universe," and "multiverse" in Software sources.
+
 ## STEP 2 : Setup your sources.list 
 
     sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
+
 ## STEP 3 : Set up your keys
 
     sudo apt-key adv --keyserver hkp://ha.pool.sks-keyservers.net --recv-key 421C365BD9FF1F717815A3895523BAEEB01FA116
 
-##STEP 4: Installation
+## STEP 4: Installation
 
     sudo apt-get update
     sudo apt-get install ros-indigo-desktop-full
 
-##STEP 5: Initialize rosdep
+## STEP 5: Initialize rosdep
 
     sudo rosdep init
     rosdep update
 
-##STEP 6: Environment setup
+## STEP 6: Environment setup
 
     echo "source /opt/ros/indigo/setup.bash" >> ~/.bashrc
     source ~/.bashrc
