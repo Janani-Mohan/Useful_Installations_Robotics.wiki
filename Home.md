@@ -26,7 +26,7 @@ Welcome to the Useful_Installations_Robotics wiki!
 
 # ROS Installation 
 
-## STEP 1 : COnfiguration
+## STEP 1 : Configuration
 
 Configure your Ubuntu repositories to allow "restricted," "universe," and "multiverse" in Software sources.
 
