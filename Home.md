@@ -63,19 +63,19 @@ Configure your Ubuntu repositories to allow "restricted," "universe," and "multi
 
 ## Download upgrade deb files 
 
-   cd depends; ./download_debs_trusty.sh
+    cd depends; ./download_debs_trusty.sh
 
 ## Install build tools 
 
-   sudo apt-get install build-essential cmake pkg-config
+    sudo apt-get install build-essential cmake pkg-config
 
 ## Install libusb
 
-   sudo dpkg -i debs/libusb*deb
+    sudo dpkg -i debs/libusb*deb
 
 ## Install TurboJPEG 
 
-   sudo apt-get install libturbojpeg libjpeg-turbo8-dev
+    sudo apt-get install libturbojpeg libjpeg-turbo8-dev
 
 ## Install OpenGL (Ubuntu Trusty)
 
@@ -83,23 +83,23 @@ Configure your Ubuntu repositories to allow "restricted," "universe," and "multi
 
 ## Install OpenCL (Intel, Ubuntu 14.0.4)
 
-   sudo apt-add-repository ppa:floe/beignet; sudo apt-get update; sudo apt-get install beignet-dev; sudo dpkg -i debs/ocl-icd*deb
+    sudo apt-add-repository ppa:floe/beignet; sudo apt-get update; sudo apt-get install beignet-dev; sudo dpkg -i debs/ocl-icd*deb
 
 ## Build 
 
-  cd ..
-  mkdir build && cd build
-  cmake .. -DCMAKE_INSTALL_PREFIX=$HOME/freenect2
-  make
-  make install
+   cd ..
+   mkdir build && cd build
+   cmake .. -DCMAKE_INSTALL_PREFIX=$HOME/freenect2
+   make
+   make install
 
 ## Set up udev rules for device access: 
 
-   sudo cp ../platform/linux/udev/90-kinect2.rules /etc/udev/rules.d/, then replug the Kinect
+    sudo cp ../platform/linux/udev/90-kinect2.rules /etc/udev/rules.d/, then replug the Kinect
 
 ## Run the test program: 
    
-   ./bin/Protonect
+    ./bin/Protonect
 
 ## Create a catkin workspace
     mkdir -p ~/catkin_ws/src && cd ~/catkin_ws/src
