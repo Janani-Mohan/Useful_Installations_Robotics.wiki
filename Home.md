@@ -54,6 +54,65 @@ Configure your Ubuntu repositories to allow "restricted," "universe," and "multi
     source ~/.bashrc
 
 
+# KINECT Installation 
+
+## Download libfreenect2 source 
+
+    git clone https://github.com/OpenKinect/libfreenect2.git
+    cd libfreenect2
+
+## Download upgrade deb files 
+
+   cd depends; ./download_debs_trusty.sh
+
+## Install build tools 
+
+   sudo apt-get install build-essential cmake pkg-config
+
+## Install libusb
+
+   sudo dpkg -i debs/libusb*deb
+
+## Install TurboJPEG 
+
+   sudo apt-get install libturbojpeg libjpeg-turbo8-dev
+
+## Install OpenGL (Ubuntu Trusty)
+
+    sudo dpkg -i debs/libglfw3*deb; sudo apt-get install -f; sudo apt-get install libgl1-mesa-dri-lts-trusty
+
+## Install OpenCL (Intel, Ubuntu 14.0.4)
+
+   sudo apt-add-repository ppa:floe/beignet; sudo apt-get update; sudo apt-get install beignet-dev; sudo dpkg -i debs/ocl-icd*deb
+
+## Build 
+
+  cd ..
+  mkdir build && cd build
+  cmake .. -DCMAKE_INSTALL_PREFIX=$HOME/freenect2
+  make
+  make install
+
+## Set up udev rules for device access: sudo cp ../platform/linux/udev/90-kinect2.rules /etc/udev/rules.d/, then replug the Kinect
+
+## Run the test program: ./bin/Protonect
+
+## Create a catkin workspace
+    mkdir -p ~/catkin_ws/src && cd ~/catkin_ws/src
+    git clone https://github.com/code-iai/iai_kinect2.git
+    cd iai_kinect2
+    rosdep install -r --from-paths .
+    cd ~/catkin_ws
+    catkin_make -DCMAKE_BUILD_TYPE="Release"
+
+## Connect your sensor and run `kinect2_bridge`
+
+   roslaunch kinect2_bridge kinect2_bridge.launch
+
+## View your frames
+
+   rosrun kinect2_viewer kinect2_viewer 
+
 
 
 
