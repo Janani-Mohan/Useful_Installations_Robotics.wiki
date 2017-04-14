@@ -93,7 +93,9 @@ Configure your Ubuntu repositories to allow "restricted," "universe," and "multi
   make
   make install
 
-## Set up udev rules for device access: sudo cp ../platform/linux/udev/90-kinect2.rules /etc/udev/rules.d/, then replug the Kinect
+## Set up udev rules for device access: 
+
+   sudo cp ../platform/linux/udev/90-kinect2.rules /etc/udev/rules.d/, then replug the Kinect
 
 ## Run the test program: ./bin/Protonect
 
