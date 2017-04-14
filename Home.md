@@ -97,7 +97,9 @@ Configure your Ubuntu repositories to allow "restricted," "universe," and "multi
 
    sudo cp ../platform/linux/udev/90-kinect2.rules /etc/udev/rules.d/, then replug the Kinect
 
-## Run the test program: ./bin/Protonect
+## Run the test program: 
+   
+   ./bin/Protonect
 
 ## Create a catkin workspace
     mkdir -p ~/catkin_ws/src && cd ~/catkin_ws/src
