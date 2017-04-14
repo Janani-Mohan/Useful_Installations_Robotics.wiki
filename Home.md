@@ -87,11 +87,11 @@ Configure your Ubuntu repositories to allow "restricted," "universe," and "multi
 
 ## Build 
 
-   cd ..
-   mkdir build && cd build
-   cmake .. -DCMAKE_INSTALL_PREFIX=$HOME/freenect2
-   make
-   make install
+    cd ..
+    mkdir build && cd build
+    cmake .. -DCMAKE_INSTALL_PREFIX=$HOME/freenect2
+    make
+    make install
 
 ## Set up udev rules for device access: 
 
