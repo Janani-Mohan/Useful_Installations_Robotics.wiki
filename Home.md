@@ -111,11 +111,11 @@ Configure your Ubuntu repositories to allow "restricted," "universe," and "multi
 
 ## Connect your sensor and run `kinect2_bridge`
 
-   roslaunch kinect2_bridge kinect2_bridge.launch
+    roslaunch kinect2_bridge kinect2_bridge.launch
 
 ## View your frames
 
-   rosrun kinect2_viewer kinect2_viewer 
+    rosrun kinect2_viewer kinect2_viewer 
 
 
 
